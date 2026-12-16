@@ -18,6 +18,8 @@ application {
 dependencies {
     implementation(project(":composeApp"))
 
+    implementation(libs.ksoup)
+    implementation(libs.ksoup.network)
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.ktor.server.core)
     implementation(libs.ktor.client.cio)
