@@ -27,16 +27,18 @@ import com.pomidorka.scheduleaag.ad.AdManager
 import com.pomidorka.scheduleaag.data.SettingsData
 import com.pomidorka.scheduleaag.schedule.Result
 import com.pomidorka.scheduleaag.schedule.interactive.FilterType
-import com.pomidorka.scheduleaag.schedule.interactive.ScheduleType
+import com.pomidorka.scheduleaag.schedule.interactive.RelativeDay
 import com.pomidorka.scheduleaag.schedule.old.ScheduleApi
 import com.pomidorka.scheduleaag.ui.Brown
 import com.pomidorka.scheduleaag.ui.Green
 import com.pomidorka.scheduleaag.ui.components.BackgroundCells
+import com.pomidorka.scheduleaag.ui.components.GreenButton
 import com.pomidorka.scheduleaag.ui.components.IconButton
 import com.pomidorka.scheduleaag.ui.components.NavigationBar
 import com.pomidorka.scheduleaag.ui.components.alertdialogs.*
 import com.pomidorka.scheduleaag.ui.navigation.Route
 import com.pomidorka.scheduleaag.utils.Log
+import com.pomidorka.scheduleaag.utils.currentPlatform
 import com.pomidorka.scheduleaag.utils.getVibrator
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
@@ -194,7 +196,7 @@ private fun ButtonsPanel(
                             navController.navigate(
                                 Route.ScheduleViewerScreen(
                                     filterTypeName = SettingsData.selectedTypeFilter.name,
-                                    scheduleTypeName = ScheduleType.Today.name
+                                    scheduleTypeName = RelativeDay.Today.name
                                 )
                             )
                         } else {
@@ -245,7 +247,7 @@ private fun ButtonsPanel(
                             navController.navigate(
                                 Route.ScheduleViewerScreen(
                                     filterTypeName = SettingsData.selectedTypeFilter.name,
-                                    scheduleTypeName = ScheduleType.NextDay.name
+                                    scheduleTypeName = RelativeDay.NextDay.name
                                 )
                             )
                         } else {
@@ -317,7 +319,6 @@ private fun ButtonsPanel(
             )
         }
 
-
         Spacer(Modifier.padding(5.dp))
 
         Button(
@@ -328,6 +329,30 @@ private fun ButtonsPanel(
             },
             modifier = Modifier
         )
+
+        if (currentPlatform().type.isNotWeb) {
+            Spacer(Modifier.padding(5.dp))
+
+            GreenButton(
+                shadowVisible = true,
+                content = {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text("Архивное расписание")
+                        Text(
+                            text = "в тестовом режиме",
+                            fontSize = 12.sp,
+                        )
+                    }
+                },
+                onClick = {
+                    Log.info("MainScreen.kt") { "Переход в архивное расписание" }
+                    navController.navigate(Route.ArchiveScheduleScreen)
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 

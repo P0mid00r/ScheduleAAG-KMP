@@ -7,7 +7,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.pomidorka.scheduleaag.data.SettingsData
 import com.pomidorka.scheduleaag.schedule.interactive.FilterType
-import com.pomidorka.scheduleaag.schedule.interactive.ScheduleType
+import com.pomidorka.scheduleaag.schedule.interactive.RelativeDay
 import com.pomidorka.scheduleaag.ui.screens.*
 
 @Composable
@@ -24,12 +24,12 @@ fun AppNavigation() {
 
         composable<Route.ScheduleViewerScreen> { stackEntry ->
             val scheduleViewerScreen = stackEntry.toRoute<Route.ScheduleViewerScreen>()
-            val scheduleType = ScheduleType.valueOf(scheduleViewerScreen.scheduleTypeName)
+            val relativeDay = RelativeDay.valueOf(scheduleViewerScreen.scheduleTypeName)
             val filterType = FilterType.valueOf(scheduleViewerScreen.filterTypeName)
 
             ScheduleViewerScreen(
                 filterType = filterType,
-                scheduleType = scheduleType,
+                relativeDay = relativeDay,
                 navController = navController
             )
         }
@@ -53,6 +53,10 @@ fun AppNavigation() {
         composable<Route.ScheduleDopSelectorScreen> {
 
             ScheduleDopSelectorScreen(navController)
+        }
+
+        composable<Route.ArchiveScheduleScreen> {
+            ArchiveScheduleScreen(navController)
         }
 
         composable<Route.CallsScreen> {

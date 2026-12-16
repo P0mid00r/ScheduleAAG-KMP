@@ -51,7 +51,7 @@ private val loadingDialogController = LoadingDialogController(
 @Composable
 fun ScheduleViewerScreen(
     filterType: FilterType,
-    scheduleType: ScheduleType,
+    relativeDay: RelativeDay,
     navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
@@ -62,9 +62,9 @@ fun ScheduleViewerScreen(
     }
     val infoDialogController = InfoDialogController(message = "Расписание скопировано в буфер обмена!")
 
-    messageNotSchedule = "На ${when(scheduleType) {
-        ScheduleType.Today -> "сегодня"
-        ScheduleType.NextDay -> "следующий ближайший день"
+    messageNotSchedule = "На ${when(relativeDay) {
+        RelativeDay.Today -> "сегодня"
+        RelativeDay.NextDay -> "следующий ближайший день"
     }} нету расписания!"
     errorDialogController = ErrorDialogController(
         onConfirm = {
@@ -88,7 +88,7 @@ fun ScheduleViewerScreen(
         loadSchedule(
             coroutineScope = scope,
             filterType = filterType,
-            scheduleType = scheduleType,
+            relativeDay = relativeDay,
             filterData = if (filterType == FilterType.Group) {
                 SettingsData.selectedGroup!!
             } else {
@@ -213,15 +213,15 @@ fun ScheduleViewerScreen(
 private fun loadSchedule(
     coroutineScope: CoroutineScope,
     filterType: FilterType,
-    scheduleType: ScheduleType,
+    relativeDay: RelativeDay,
     filterData: FilterData
 ) {
-    when (scheduleType) {
-        ScheduleType.Today -> {
+    when (relativeDay) {
+        RelativeDay.Today -> {
             loadScheduleToday(filterType, filterData, coroutineScope)
         }
 
-        ScheduleType.NextDay -> {
+        RelativeDay.NextDay -> {
             loadScheduleNextDay(filterType, filterData, coroutineScope)
         }
     }

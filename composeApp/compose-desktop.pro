@@ -21,7 +21,7 @@
 -keep class io.ktor.serialization.kotlinx.json.KotlinxSerializationJsonExtensionProvider { *; }
 
 -keepclassmembers enum com.pomidorka.scheduleaag.schedule.interactive.FilterType { *; }
--keepclassmembers enum com.pomidorka.scheduleaag.schedule.interactive.ScheduleType { *; }
+-keepclassmembers enum com.pomidorka.scheduleaag.schedule.interactive.RelativeDay { *; }
 
 -dontoptimize
 -ignorewarnings

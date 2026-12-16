@@ -31,4 +31,7 @@ sealed class Route {
 
     @Serializable
     data object ScheduleDopSelectorScreen
+
+    @Serializable
+    data object ArchiveScheduleScreen
 }

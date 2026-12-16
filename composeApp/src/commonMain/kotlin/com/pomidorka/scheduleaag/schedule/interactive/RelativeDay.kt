@@ -1,5 +1,5 @@
 package com.pomidorka.scheduleaag.schedule.interactive
 
-enum class ScheduleType {
+enum class RelativeDay {
     Today, NextDay
 }

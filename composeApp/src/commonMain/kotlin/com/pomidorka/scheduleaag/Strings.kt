@@ -1,10 +1,12 @@
 package com.pomidorka.scheduleaag
 
 object Strings {
+    const val BASE_SERVER_URL = "http://95.163.251.142"
+//    const val BASE_SERVER_URL = "http://localhost:80"
+
 //    const val PROXY = "https://proxy.cors.sh/"
     const val SECOND_PROXY_FOR_WEB_APP = "https://corsproxy.io/?key=ba785229&url="
-    const val PROXY = "http://95.163.251.142/proxy?url="
-//    const val PROXY = "http://localhost:80/proxy?url="
+    const val PROXY = "$BASE_SERVER_URL/proxy?url="
 
     const val PROGRESS_DIALOG_SCHEDULE = "Загрузка расписания…"
     const val PROGRESS_DIALOG_LOADING_PAGE = "Загрузка страницы…"
