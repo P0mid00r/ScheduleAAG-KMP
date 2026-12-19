@@ -3,9 +3,11 @@ package com.pomidorka.scheduleaag.ui.screens
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
@@ -166,6 +168,7 @@ private fun ButtonsPanel(
     navController: NavHostController,
     modifier: Modifier
 ) {
+    val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
     val loadingDialog = LoadingDialogController(Strings.PROGRESS_DIALOG_LOADING_PAGE)
     val errorAlertDialogController = ErrorDialogController(
@@ -180,6 +183,7 @@ private fun ButtonsPanel(
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .verticalScroll(scroll)
             .padding(10.dp),
     ) {
         Row(Modifier.fillMaxWidth()) {
