@@ -28,6 +28,13 @@ dependencyResolutionManagement {
         mavenCentral()
         maven("https://jogamp.org/deployment/maven")
         maven("https://jitpack.io")
+        maven {
+            url = uri("https://ads.maven.yandex.net/")
+            content {
+                includeGroup("com.yandex.android")
+                includeGroupAndSubgroups("com.yandex.ads")
+            }
+        }
     }
 }
 
