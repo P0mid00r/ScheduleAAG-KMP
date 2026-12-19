@@ -40,8 +40,8 @@ fun ArchiveScheduleScreen(
     var isShowDatePicker by rememberSaveable { mutableStateOf(false) }
     var selectedDateMillis by rememberSaveable { mutableLongStateOf(DateTime.getCurrentMillis()) }
 
-    var collegeBuilding: CollegeBuilding by rememberSaveable { mutableStateOf(SettingsData.selectedCollegeBuilding) }
-    var scheduleType: ScheduleType by rememberSaveable { mutableStateOf(ScheduleType.Schedule) }
+    var collegeBuilding: CollegeBuilding by rememberSaveable(saver = CollegeBuilding.Saver) { mutableStateOf(SettingsData.selectedCollegeBuilding) }
+    var scheduleType: ScheduleType by rememberSaveable(saver = ScheduleType.Saver) { mutableStateOf(ScheduleType.Schedule) }
 
     var isConnected by rememberSaveable { mutableStateOf(false) }
     val checkConnectionLoadingDialogController = LoadingDialogController("Проверка соединения")

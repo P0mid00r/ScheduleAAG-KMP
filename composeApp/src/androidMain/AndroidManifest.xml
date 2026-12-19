@@ -9,6 +9,7 @@
     </queries>
 
     <application
+            android:enableOnBackInvokedCallback="false"
             android:usesCleartextTraffic="true"
             android:allowBackup="true"
             android:icon="@drawable/new_logo_vika"
