@@ -20,6 +20,7 @@ object SettingsData {
     var selectedTeacher: FilterData? by mutableStateOf(null)
     var selectedTypeFilter: FilterType by mutableStateOf(FilterType.Group)
     var selectedCollegeBuilding: CollegeBuilding by mutableStateOf(CollegeBuilding.First)
+    var deviceUuid: String? by mutableStateOf(null)
 }
 
 @OptIn(ExperimentalSerializationApi::class, ExperimentalSettingsApi::class)
@@ -32,6 +33,7 @@ object SettingsRepository {
     private const val SELECTED_TEACHER_KEY = "SELECTED_TEACHER_KEY"
     private const val SELECTED_FILTER_TYPE_KEY = "SELECTED_FILTER_TYPE_KEY"
     private const val SELECTED_COLLEGE_BUILDING_KEY = "SELECTED_COLLEGE_BUILDING_KEY"
+    private const val DEVICE_UUID_KEY = "DEVICE_UUID_KEY"
 
     fun initialization() {
         SettingsData.isVibrationActive = isVibrationActive
@@ -40,6 +42,7 @@ object SettingsRepository {
         SettingsData.selectedTeacher = selectedTeacher
         SettingsData.isNewSchedule = isNewSchedule
         SettingsData.selectedCollegeBuilding = selectedCollegeBuilding
+        SettingsData.deviceUuid = deviceUuid
     }
 
     var isVibrationActive
@@ -71,4 +74,8 @@ object SettingsRepository {
             }!!
         }
         set(value) = settings.set(SELECTED_COLLEGE_BUILDING_KEY, value.id)
+
+    var deviceUuid
+        get() = settings.getString(DEVICE_UUID_KEY, "").takeIf(String::isNotBlank)
+        set(value) = settings.set(DEVICE_UUID_KEY, value)
 }

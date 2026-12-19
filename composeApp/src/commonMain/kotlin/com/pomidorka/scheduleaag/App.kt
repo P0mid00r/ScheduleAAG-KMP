@@ -17,6 +17,7 @@ import com.pomidorka.scheduleaag.updater.Updates
 import com.pomidorka.scheduleaag.updater.getUpdater
 import com.pomidorka.scheduleaag.updater.update
 import com.pomidorka.scheduleaag.utils.Log
+import com.pomidorka.scheduleaag.utils.UserCounterReporter
 import com.pomidorka.scheduleaag.utils.currentPlatform
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -54,6 +55,10 @@ fun App() {
 
     LaunchedEffect(Unit) {
         if (platform.type.isNotWeb) {
+            scope.launch {
+                val userCounterReporter = UserCounterReporter()
+                userCounterReporter.reportUserUuid()
+            }
             scope.launch {
                 loadingDialogController.showDialog()
                 Log.info("App.kt") { "Проверка наличия обновлений" }

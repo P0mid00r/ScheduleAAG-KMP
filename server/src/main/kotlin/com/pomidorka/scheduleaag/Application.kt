@@ -3,6 +3,7 @@ package com.pomidorka.scheduleaag
 import com.pomidorka.scheduleaag.modules.configureCors
 import com.pomidorka.scheduleaag.modules.configureProxyRoute
 import com.pomidorka.scheduleaag.modules.configureSerialization
+import com.pomidorka.scheduleaag.modules.configureUserCounter
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.engine.*
@@ -19,6 +20,7 @@ fun Application.modules() {
     configureCors()
     configureSerialization()
     configureProxyRoute()
+    configureUserCounter()
 
     routing {
         get("/") {
